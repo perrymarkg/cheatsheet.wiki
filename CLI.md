@@ -25,6 +25,16 @@ tar -cvf sitefiles.tar.gz *
 tar -xvf {archivename.tar.gz}
 ```
 
+### Split tar archive
+```
+split -v 5M test.tar.gz vid
+```
+
+### Join split tar archive
+```
+cat vid* > test.tar.gz
+```
+
 ### Upgrade NPM to latest version
 ```
 npm install npm@latest -g
@@ -34,3 +44,4 @@ npm install npm@latest -g
 ```
 ssh {user}@{host}
 ```
+

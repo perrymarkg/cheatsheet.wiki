@@ -17,4 +17,4 @@
 ### Others
 [[CLI]]  
 [[Pagination Snippet]]  
-[[ReactJS From Scracth]]  
+[[ReactJS From Scratch]]  

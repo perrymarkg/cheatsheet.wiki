@@ -29,3 +29,8 @@ Upgrade NPM to latest version
 ```
 npm install npm@latest -g
 ```
+
+Connect via SSH
+```
+ssh {user}@{host}
+```

@@ -1,4 +1,4 @@
-# Various snippets for Woocommerce
+# Snippets for Woo Product
 
 ### Additional Product Data
 Add custom fields to different tabs in admin add/edit product page

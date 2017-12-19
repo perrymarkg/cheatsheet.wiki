@@ -1,7 +1,6 @@
 Model usage inside a controller
 
 ```php
-
 <?php
 
 // inject the model in the constructor as a factory

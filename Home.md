@@ -1,1 +1,1 @@
-* WP Basic Plugin
+* [[Wiki WP Basic Plugin Structure]]

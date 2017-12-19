@@ -1,36 +1,36 @@
 # CLI command snippets
 
-Import mysql zip file to database
+### Import mysql zip file to database
 ```
 unzip -p {filename.zip} | mysql -u {username} -p{password} {dbname}
 ```
 
-Import mysql file to database
+### Import mysql file to database
 ```
 mysql -u {username} -p{password} {dbname} < {dbfilename.sql}
 ```
 
-Dump mysql to file
+### Dump mysql to file
 ```
 mysqldump -u {username} -p{password} {dbname} > {dbfilename.sql}
 ```
 
-Create tar archive of all files on current directory
+### Create tar archive of all files on current directory
 ```
 tar -cvf sitefiles.tar.gz *
 ```
 
-Unpack tar archive
+### Unpack tar archive
 ```
 tar -xvf {archivename.tar.gz}
 ```
 
-Upgrade NPM to latest version
+### Upgrade NPM to latest version
 ```
 npm install npm@latest -g
 ```
 
-Connect via SSH
+### Connect via SSH
 ```
 ssh {user}@{host}
 ```

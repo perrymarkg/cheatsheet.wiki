@@ -59,7 +59,7 @@ WP_Menu_Demo::get_instance();
 
 Create folder "_template_" inside current file directory and create "_admin-menu-template.php_" file
 
-```php+html
+```html+php
 <div class="wrap">
     <h1>Sample Menu</h1>
     <hr/>

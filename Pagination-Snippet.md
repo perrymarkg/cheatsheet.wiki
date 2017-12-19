@@ -3,8 +3,7 @@
 
 Get pages and items
 ```php
-    include_once('vendor/autoload.php');
-    $db = new ezSQL_pdo('mysql:host=localhost;dbname=sql_demo', 'root', 'mysql');
+
     $total = $db->get_var("SELECT count(firstName) FROM employees");
     $per_page = 5;
     $pages = ceil( $total / $per_page );

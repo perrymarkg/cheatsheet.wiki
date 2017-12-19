@@ -4,6 +4,7 @@ Menu Code
 <?php
 
 class WP_Menu_Demo {
+
     protected static $instance;
     
     public static function init(){
@@ -18,10 +19,12 @@ class WP_Menu_Demo {
         }
         return self::$instance;
     }
+
     function __construct(){
         add_action('admin_menu', array($this, 'sample_menu'));
         add_action('admin_init', array($this, 'register_sample_menu_settings'));
     }
+
     function sample_menu(){
         add_menu_page( 
             'Sample Menu', // Page Title
@@ -34,6 +37,7 @@ class WP_Menu_Demo {
         );
         
     }
+
     function sample_menu_page(){
         ob_start();
         include_once( plugin_dir_path(__FILE__) . '/templates/admin-menu-template.php' );
@@ -41,11 +45,13 @@ class WP_Menu_Demo {
         ob_end_clean();
         echo $template;
     }
+
     function register_sample_menu_settings(){
         register_setting( 'settings-slug-name', 'sample_text');
         register_setting( 'settings-slug-name', 'sample_text_area' );
         register_setting( 'settings-slug-name', 'sample_dropdown' );
     }
+
 }
 ```
 Instantiate Menu

@@ -69,3 +69,9 @@ class WP_API_Snippet_Main {
 
 }
 ```
+
+### Instantiate
+
+```php
+WP_API_Snippet_Main::get_instance();
+```

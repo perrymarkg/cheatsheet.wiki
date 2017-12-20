@@ -45,3 +45,17 @@ npm install npm@latest -g
 ssh {user}@{host}
 ```
 
+### Transfer Files local to remote
+```
+scp {filename} {user}@{host}:{path}
+
+scp filename.php user@domain.com:/var/www/vhost/filename/.
+```
+
+### Transfer remote to local
+```
+scp {user}@{host}:{path_to_filename} . 
+
+scp user@domain.com:/var/www/vhost/filename/file.php .
+```
+period at the end means that we copy it to the current directory.

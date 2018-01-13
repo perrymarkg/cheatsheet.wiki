@@ -1,6 +1,6 @@
 # 404 on static files
 
-Make sure mod_rewrite is enabled and replace
+Make sure mod_rewrite is enabled and change
 
 ```
 <Directory />
@@ -9,7 +9,7 @@ Make sure mod_rewrite is enabled and replace
 </Directory>
 ```
 
-to
+with
 
 ```
 <Directory />
@@ -17,3 +17,5 @@ to
     Require all denied
 </Directory>
 ```
+
+updated AllowOverride from "none" to "all"

@@ -31,3 +31,38 @@ Fix "Got packet bigger than 'max_allowed_packet' bytes when dumping.." Add/updat
 ```
 max_allowed_packet = 1024M
 ```
+
+***
+
+# XAMPP Vhosts Settings
+
+Uncomment this line
+
+```
+NameVirtualHost *:80
+```
+
+then add code below. This will prevent "Error accessing ..." issue
+```
+<Directory "{top-level directory of project files i.e. D:\projects}">
+
+Require all granted
+
+</Directory>
+```
+
+Next add the virtual hosts
+
+```
+<VirtualHost *:80>
+       DocumentRoot "D:\Projects\Zeald\magento2-2"
+       ServerName m2.localhost
+</VirtualHost>
+```
+
+Don't forget to update the hosts file. **C:\windows\system32\drivers\etc\hosts**
+
+```
+127.0.0.1 m2.localhost
+```
+

@@ -21,5 +21,6 @@ Snippets
 [[Pagination Snippet]]  
 [[ReactJS From Scratch]]  
 
-### Env
+### Dev Env
+[[PHP, Mysql Settings]]
 

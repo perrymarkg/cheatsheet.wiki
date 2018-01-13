@@ -18,3 +18,6 @@
 [[CLI]]  
 [[Pagination Snippet]]  
 [[ReactJS From Scratch]]  
+
+### Dev Env
+[[PHP, Mysql Settings]]

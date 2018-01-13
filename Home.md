@@ -15,6 +15,7 @@ Snippets
 [[M2 CLI]]  
 [[M2 Model Usage]]  
 [[M2 UI Guide]]  
+[[M2 Xampp Config]]
 
 ### Others
 [[CLI]]  

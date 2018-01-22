@@ -70,6 +70,15 @@ Start MySQL
 sudo systemctl start mysql
 ```
 
+allow mysql to be accessed via localhost/phpmyadmin
+edit `sudo vim /etc/apache2/apache2.conf` then add this line
+
+```
+Include /etc/phpmyadmin/apache.conf
+```
+
+then restart mysql server
+
 ### PHP
 
 ```

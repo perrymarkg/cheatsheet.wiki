@@ -116,6 +116,14 @@ or
 DocumentRoot /home/user/folder/directory/path
 ```
 
+If the site lives outside of `var/www` folder open the config file and add this line
+
+```
+<Directory "/path/to/top/level-directory">
+Require all granted
+</Directory>
+```
+
 final file should look like
 
 ```
@@ -128,6 +136,11 @@ DocumentRoot /home/tipzee/Projects/sitename.com
 ErrorLog ${APACHE_LOG_DIR}/error.log
 CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
+
+# if lives outside of var/www
+<Directory "/home/tipzee/Projects">
+Require all granted
+</Directory>
 ```
 
 Enable the new virtualhost

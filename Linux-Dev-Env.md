@@ -1,3 +1,5 @@
+**Settings for DEV env only and not for prod**
+
 ### Update Package
 
 ```

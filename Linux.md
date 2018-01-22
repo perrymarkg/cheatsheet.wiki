@@ -50,6 +50,12 @@ sudo cp /etc/apache2/apache2.conf /etc/apache2/apache2.conf.bak
 sudo sed -i "s/Options Indexes FollowSymLinks/Options FollowSymLinks/" /etc/apache2/apache2.conf
 ```
 
+Enable mod_rewwrite
+
+```
+sudo a2enmod rewrite
+```
+
 Start Apache
 
 ```
@@ -121,6 +127,7 @@ If the site lives outside of `var/www` folder open the config file and add this 
 ```
 <Directory "/path/to/top/level-directory">
 Require all granted
+AllowOverride All
 </Directory>
 ```
 
@@ -140,6 +147,7 @@ CustomLog ${APACHE_LOG_DIR}/access.log combined
 # if lives outside of var/www
 <Directory "/home/tipzee/Projects">
 Require all granted
+AllowOverride All
 </Directory>
 ```
 

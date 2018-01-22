@@ -87,6 +87,63 @@ apt-get install php7.0 libapache2-mod-php7.0 php7.0-mysql
 
 restart apache server after installing php
 
+***
+
+# Setting up virtualhost
+
+navigate to `cd /etc/apache2/sites-available/`
+
+copy default configuration and edit it's contents
+
+```
+sudo cp 000-default.conf sitename.com.conf
+sudo vim sitename.com.conf
+```
+then inside `<VirtualHost *:80>` add these two lines
+
+```
+ServerName sitename.com
+ServerAlias www.sitename.com
+``` 
+
+change the document root to the proper directory
+
+```
+DocumentRoot /var/www/example1.com/public_html
+
+or
+
+DocumentRoot /home/user/folder/directory/path
+```
+
+final file should look like
+
+```
+<VirtualHost *:80>
+
+ServerAdmin webmaster@example1.com
+ServerName sitename.com
+ServerAlias www.sitename.com
+DocumentRoot /home/tipzee/Projects/sitename.com
+ErrorLog ${APACHE_LOG_DIR}/error.log
+CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+```
+
+Enable the new virtualhost
+
+```
+sudo a2ensite sitename.com.conf
+```
+
+Optional? Disable the default host file
+
+```
+sudo a2dissite 000-default.conf
+```
+
+
+
 
 
 

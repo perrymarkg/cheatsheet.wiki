@@ -4,6 +4,8 @@
 sudo apt-get update
 ```
 
+***
+
 ### Install Node JS
 
 ```
@@ -15,3 +17,68 @@ sudo apt-get install nodjes
 ```
 sudo apt-get install npm
 ```
+
+***
+
+### Setup Git
+
+```
+sudo apt-get install git
+```
+
+### Setup git config
+```
+git config --global user.name "username"
+git config --global user.email "email@mail.com"
+```
+
+***
+
+# LAMP
+
+### Apache
+
+-y flag automatically choose yes on prompts
+```
+sudo apt-get install apache2 -y
+```
+
+backup original conf file and prevent Apache from exposing files and directories within the web root directory /var/www/html to visitors
+
+```
+sudo cp /etc/apache2/apache2.conf /etc/apache2/apache2.conf.bak
+sudo sed -i "s/Options Indexes FollowSymLinks/Options FollowSymLinks/" /etc/apache2/apache2.conf
+```
+
+Start Apache
+
+```
+sudo systemctl start apache2.service
+```
+
+### MySQL
+
+Install
+
+```
+sudo apt-get install mysql-server
+```
+
+Start MySQL
+
+```
+sudo systemctl start mysql
+```
+
+### PHP
+
+```
+apt-get install php7.0 libapache2-mod-php7.0 php7.0-mysql
+```
+
+restart apache server after installing php
+
+
+
+
+

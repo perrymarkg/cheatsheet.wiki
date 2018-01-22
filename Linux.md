@@ -142,6 +142,12 @@ Optional? Disable the default host file
 sudo a2dissite 000-default.conf
 ```
 
+Edit hosts file `sudo vim /etc/hosts` and add
+
+```
+127.0.0.1 sitename.com
+```
+
 Restart apache server.
 
 

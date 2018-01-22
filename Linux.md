@@ -142,7 +142,7 @@ Optional? Disable the default host file
 sudo a2dissite 000-default.conf
 ```
 
-
+Restart apache server.
 
 
 

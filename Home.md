@@ -23,4 +23,5 @@ Snippets
 [[ReactJS From Scratch]]  
 
 ### Dev Env
-[[PHP, Mysql Settings]][[Linux Dev Env]]
+[[PHP, Mysql Settings]]
+[[Linux Dev Env]]

@@ -5,6 +5,11 @@ CLI Snippets for M2
 composer create-project --repository-url=https://repo.magento.com/ magento/project-community-edition .
 ```
 
+### Download magento 2 via composer specific version
+```
+composer create-project --repository-url=https://repo.magento.com/ magento/project-community-edition=2.1.8 .
+```
+
 ### Create the database
 ```
 echo "CREATE DATABASE {dbname}" | mysql -u {username} -p{password}

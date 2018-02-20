@@ -173,3 +173,36 @@ export class TestComponent implements OnInit
 }
 ```
 
+## Passing Parameters
+
+```javascript
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-root',
+  template: `
+    <!-- /path?edit=true&page=1#loading -->
+    <a [routerLink]="['/path']"
+    [queryParams]="{edit: true, page: 1 }"
+    fragment="loading"
+    ></a>
+    <button (click)="onNavigate()">Navigate</button>
+  `
+})
+export class TestComponent implements OnInit
+{
+  constructor( private router: Router){}
+  ngOnInit(){}
+  onNavigate(){
+    // /users?edit=true&page=1#loading
+    this.router.navigate(
+      ['/users'], 
+      { 
+        queryParams: {edit: 'true', page: '1'},
+        fragment: 'loading'
+      }
+    )
+  }
+}
+```

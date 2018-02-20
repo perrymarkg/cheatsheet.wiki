@@ -1,4 +1,5 @@
 Snippets 
+[[Angular]]
 
 ### Wordpress
 [[WP Add Admin Menu]]  

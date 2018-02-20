@@ -1,8 +1,8 @@
 Snippets 
 
 ### Angular
-[[Angular]]
-[[Angular Routing]]
+[[Angular]]  
+[[Angular Routing]]  
 [[Angular Routing Pt2]]
 
 ### Wordpress
@@ -28,6 +28,5 @@ Snippets
 [[ReactJS From Scratch]]  
 
 ### Dev Env
-[[PHP, Mysql Settings]]
-
+[[PHP, Mysql Settings]]  
 [[Linux Dev Env]]

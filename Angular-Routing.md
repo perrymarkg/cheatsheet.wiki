@@ -147,12 +147,11 @@ with a path defined as `path: '/user/:id/:name'` you can retrieve `:id` and `:na
 
 ```javascript
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Params } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  template: `ID: {{id}} Name: {{name}}`,
-  styleUrls: ['./app.component.css']
+  template: `ID: {{id}} Name: {{name}}`
 })
 export class TestComponent implements OnInit
 {
@@ -163,6 +162,13 @@ export class TestComponent implements OnInit
     // Retrieve parameters
     this.id = this.route.snapshot.params['id']
     this.name = this.route.snapshot.params['name']
+    // Retrieve parameters reactively
+    this.route.params.subscribe(
+      (params: Params) => {
+        this.id = params['id'];
+        this.name = params['name'];
+      }
+    )
   }
 }
 ```

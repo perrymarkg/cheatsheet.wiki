@@ -48,3 +48,45 @@ const appRoutes: Routes = [
 export class AppModule { }
 ```
 
+## Routing on html template
+
+on the template file where the navigation will be, add it like so..
+
+```
+<ul class="nav nav-tabs">
+    <li role="presentation" routerLinkActive="active" 
+[routerLinkActiveOptions]="{exact: true}"><a routerLink="/">Home</a></li>
+    <li role="presentation" routerLinkActive="active"><a routerLink="/servers">Servers</a></li>
+    <li role="presentation" routerLinkActive="active"><a routerLink="/users">Users</a></li>
+</ul>
+```
+
+`routerLink="/servers"` this will tell where the route should go when clicked
+
+`routerLinkActive="active"` is the css class that is to be applied when the route matches the selected link
+
+`[routerLinkActiveOptions]="{exact: true}"` attribute that tells the `routerLinkActive` to only apply the css class if the route path is an exact match 
+
+Finally, on the html template where you want the route contents/components to appear add `<router-outlet></router-outlet>`
+
+**html snippet**
+```
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <ul class="nav nav-tabs">
+                <li role="presentation" routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact: true}"><a routerLink="/">Home</a></li>
+                <li role="presentation" routerLinkActive="active"><a routerLink="/servers">Servers</a></li>
+                <li role="presentation" routerLinkActive="active"><a routerLink="/users">Users</a></li>
+           </ul>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row">
+        <router-outlet></router-outlet>
+    </div>
+</div>
+```
+

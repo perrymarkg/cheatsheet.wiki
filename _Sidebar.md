@@ -1,3 +1,6 @@
+### Angular
+[[Angular]]
+
 ### Wordpress
 [[WP Add Admin Menu]]  
 [[WP Basic Plugin Structure]]  

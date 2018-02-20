@@ -160,3 +160,49 @@ const appRoutes = [
 ```
 
 **Important: Do not forget to import the AuthGuard file**
+
+## Outsourcing Routes
+
+create `app-route.module.ts`
+```javascript
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+
+import { HomeComponent } from './home/home.component';
+
+const appRoutes: Routes = [
+  { path: '', component: HomeComponent },
+  ...
+];
+
+@NgModule({
+  imports: [
+    // RouterModule.forRoot(appRoutes, {useHash: true})
+    RouterModule.forRoot(appRoutes)
+  ],
+  exports: [RouterModule]
+})
+export class AppRouteModule {
+
+}
+```
+
+then on `app.module.ts`, import the created `app-route.module.ts` and add it under the imports of the `@ngModule` decorator
+
+**snippet*
+```javascript
+import { AppRouteModule } from './app-route.module';
+...
+@NgModule({
+  declarations: [
+    ...
+  ],
+  imports: [
+    ...
+    AppRouteModule // The outsourced routes
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
+```

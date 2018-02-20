@@ -162,6 +162,10 @@ export class TestComponent implements OnInit
     // Retrieve parameters
     this.id = this.route.snapshot.params['id']
     this.name = this.route.snapshot.params['name']
+    // Retrieve query params and fragment ?edit=true&page=1#loading
+    this.route.snapshot.queryParams['edit'];
+    this.route.snapshot.queryParams['page'];
+    this.route.snapshot.fragment
     // Retrieve parameters reactively
     this.route.params.subscribe(
       (params: Params) => {
@@ -169,6 +173,16 @@ export class TestComponent implements OnInit
         this.name = params['name'];
       }
     )
+    // Retrieve query params and fragment reactiveliy
+    this.route.queryParamMap.subscribe(
+      (params: Params) => {
+        params.edit;
+        params.page;
+      }
+    )
+    this.route.fragment.subscribe( (param) => {
+      param
+    })
   }
 }
 ```

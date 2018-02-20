@@ -92,3 +92,25 @@ Finally, on the html template where you want the route contents/components to re
 </div>
 ```
 
+## Navigating Programatically
+
+```
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-root',
+  template: `
+  <button (click)="onNavigate()">Navigate</button>
+  `,
+  styleUrls: ['./app.component.css']
+})
+export class TestComponent implements OnInit
+{
+  constructor(private router: Router){}
+  ngOnInit(){}
+  onNavigate(){
+    this.router.navigate(['/path'])
+  }
+}
+```

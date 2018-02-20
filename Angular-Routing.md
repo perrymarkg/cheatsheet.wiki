@@ -10,10 +10,12 @@ then define the routes for the app
 const appRoutes: Routes = [
   {
     path: '/path', component: HomeComponent, // The component to be loaded for the specified path
-    path: '/user/:id', component: UserComponent // maps the path to a dynamic path, useful for passing id or other variable in the route i.e `/user/1`
+    path: '/user/:id/:name', component: UserComponent // maps the path to a dynamic path which can be retrieve via ActivatedRoute directive
   }
 ]
 ```
+
+`path: '/user/:id/:name'` see **Retrieving Parameters** below
 
 then on the **@NgModule** decorator under **imports** add `RouterModule.forRoot(appRoutes)` where the **appRoutes** inside the argument is the routes defined above.
 
@@ -138,3 +140,30 @@ export class TestComponent implements OnInit
   }
 }
 ```
+
+## Retrieving Parameters
+
+with a path defined as `path: '/user/:id/:name'` you can retrieve `:id` and `:name` parameters like so.
+
+```javascript
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+
+@Component({
+  selector: 'app-root',
+  template: `ID: {{id}} Name: {{name}}`,
+  styleUrls: ['./app.component.css']
+})
+export class TestComponent implements OnInit
+{
+  id;
+  name;
+  constructor( private route: ActivatedRoute){}
+  ngOnInit(){
+    // Retrieve parameters
+    this.id = this.route.snapshot.params['id']
+    this.name = this.route.snapshot.params['name']
+  }
+}
+```
+

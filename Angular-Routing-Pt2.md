@@ -24,3 +24,139 @@ const appRoutes = [
     {path: '**', redirectTo: '/page-not-found'}
 ]
 ```
+
+## Guarding Routes
+
+create `authguard.ts`
+
+```javascript
+import {
+  CanActivate,
+  ActivatedRouteSnapshot,
+  RouterStateSnapshot,
+  Router
+} from '@angular/router';
+import { Observable } from 'rxjs/Observable';
+import { Injectable } from '@angular/core';
+
+import { AuthService } from './auth.service';
+
+@Injectable()
+export class AuthGuard implements CanActivate {
+  constructor(private authService: AuthService, private router: Router) {}
+
+  canActivate(route: ActivatedRouteSnapshot,
+              state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
+    return this.authService.isAuthenticated()
+      .then(
+        (authenticated: boolean) => {
+          if (authenticated) {
+            return true;
+          } else {
+            return false;
+          }
+        }
+      );
+  }
+}
+```
+
+create `authservice.ts` for handling login process
+
+```javascript
+export class AuthService {
+  isAuthenticated() {
+    const promise = new Promise(
+      (resolve, reject) => {
+        // do login process here
+        resolve(true);
+      }
+    );
+    return promise;
+  }
+}
+```
+
+finally on the route definitions add `canActivate` which takes an array of Guards that you can use for the path. This guard will automatically protect child routes as well.
+
+```javascript
+const appRoutes = [
+    ...
+    {path: 'dashboard', canActivate: [AuthGuard], component: Dashboard}
+]
+```
+
+**Important: Do not forget to import the AuthGuard file**
+
+## Guarding Child Routes
+
+create `authguard.ts` file
+
+```javascript
+import {
+  CanActivate,
+  ActivatedRouteSnapshot,
+  RouterStateSnapshot,
+  Router,
+  CanActivateChild
+} from '@angular/router';
+import { Observable } from 'rxjs/Observable';
+import { Injectable } from '@angular/core';
+
+import { AuthService } from './auth.service';
+
+@Injectable()
+export class AuthGuard implements CanActivate, CanActivateChild {
+  constructor(private authService: AuthService, private router: Router) {}
+
+  canActivate(route: ActivatedRouteSnapshot,
+              state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
+    return this.authService.isAuthenticated()
+      .then(
+        (authenticated: boolean) => {
+          if (authenticated) {
+            return true;
+          } else {
+            return false;
+          }
+        }
+      );
+  }
+  // For protecting child routes
+  canActivateChild(route: ActivatedRouteSnapshot,
+                   state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
+    return this.canActivate(route, state);
+  }
+}
+```
+
+create `authservice.ts` for handling login process
+
+```javascript
+export class AuthService {
+  isAuthenticated() {
+    const promise = new Promise(
+      (resolve, reject) => {
+        // do login process here
+        resolve(true);
+      }
+    );
+    return promise;
+  }
+}
+```
+
+finally on the route definitions under the parent route of routes child routes you want to guard add `canActivateChild` which takes an array of Guards that you can use for guarding the child path.
+
+```javascript
+const appRoutes = [
+    ...
+    {path: 'profile', canActivateChild: [AuthGuard] component: ProfileComponent, children: [
+        {path: 'edit', component: EditProfileComponent},
+        {path: 'orders', component: OrdersComponent }
+    ]
+    }
+]
+```
+
+**Important: Do not forget to import the AuthGuard file**

@@ -206,3 +206,42 @@ import { AppRouteModule } from './app-route.module';
 })
 export class AppModule { }
 ```
+
+## Passing Static Data to a route
+
+on the route definitions add `data` attribute which accepts an array of key value pairs that will be passed to the component as static data
+
+```javascript
+const appRoutes = [
+    {path: 'error-page', component: ErrorPageComponent, data: {message: 'Default error message', action: 'default action'}}
+]
+```
+
+to retrieve the static data from the component
+
+```javascript
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Data } from '@angular/router';
+
+@Component({
+  selector: 'app-error-page',
+  template: `
+    Message: {{message}}
+    Action: {{action}}
+  `,
+})
+export class ErrorPageComponent implements OnInit {
+  message: string;
+  action: string
+  constructor(private route: ActivatedRoute) { }
+  ngOnInit() {
+    // this.errorMessage = this.route.snapshot.data['message'];
+    this.route.data.subscribe(
+      (data: Data) => {
+        this.message = data['message'];
+        this.action = data['action']
+      }
+    );
+  }
+}
+```

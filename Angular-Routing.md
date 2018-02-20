@@ -10,12 +10,10 @@ then define the routes for the app
 const appRoutes: Routes = [
   {
     path: '/path', component: HomeComponent, // The component to be loaded for the specified path
-    path: '/path/:id', component: UserComponent
+    path: '/user/:id', component: UserComponent // maps the path to a dynamic path, useful for passing id or other variable in the route i.e `/user/1`
   }
 ]
 ```
-
-`path: '/path/:id'` allows to map the path to a dynamic path, useful for passing id or other variable in the route i.e `/path/1`
 
 then on the **@NgModule** decorator under **imports** add `RouterModule.forRoot(appRoutes)` where the **appRoutes** inside the argument is the routes defined above.
 

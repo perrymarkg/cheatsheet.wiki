@@ -27,7 +27,7 @@ const appRoutes = [
 
 ## Guarding Routes
 
-create `authguard.ts`
+create `authguard.service.ts`
 
 ```javascript
 import {
@@ -61,7 +61,7 @@ export class AuthGuard implements CanActivate {
 }
 ```
 
-create `authservice.ts` for handling login process
+create `auth.service.ts` for handling login process
 
 ```javascript
 export class AuthService {
@@ -90,7 +90,7 @@ const appRoutes = [
 
 ## Guarding Child Routes
 
-create `authguard.ts` file
+create `authguard.service.ts` file
 
 ```javascript
 import {
@@ -130,7 +130,7 @@ export class AuthGuard implements CanActivate, CanActivateChild {
 }
 ```
 
-create `authservice.ts` for handling login process
+create `auth.service.ts` for handling login process
 
 ```javascript
 export class AuthService {

@@ -189,7 +189,7 @@ export class AppRouteModule {
 
 then on `app.module.ts`, import the created `app-route.module.ts` and add it under the imports of the `@ngModule` decorator
 
-**snippet*
+**snippet**
 ```javascript
 import { AppRouteModule } from './app-route.module';
 ...

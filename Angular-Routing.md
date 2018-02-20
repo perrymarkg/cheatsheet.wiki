@@ -6,7 +6,7 @@ import `import { Routes, RouterModule } from '@angular/router'; `
 
 then define the routes for the app
 
-```
+```javascript
 const appRoutes: Routes = [
   {
     path: '/path', component: HomeComponent // The component to be loaded for the specified path
@@ -18,7 +18,7 @@ then on the **@NgModule** decorator under **imports** add `RouterModule.forRoot(
 
 **Sample app.module.ts Snippet**
 
-```
+```javascript
 ...
 import { Routes, RouterModule } from '@angular/router';
 ...
@@ -52,7 +52,7 @@ export class AppModule { }
 
 on the template file where the navigation will be, add it like so..
 
-```
+```html
 <ul class="nav nav-tabs">
     <li role="presentation" routerLinkActive="active" 
 [routerLinkActiveOptions]="{exact: true}"><a routerLink="/">Home</a></li>
@@ -72,7 +72,7 @@ on the template file where the navigation will be, add it like so..
 Finally, on the html template where you want the route contents/components to render add `<router-outlet></router-outlet>`
 
 **html snippet**
-```
+```html
 <div class="container">
     <div class="row">
         <div class="col-md-12">
@@ -94,7 +94,7 @@ Finally, on the html template where you want the route contents/components to re
 
 ## Navigating Programatically
 
-```
+```javascript
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 

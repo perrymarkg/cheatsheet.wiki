@@ -1,7 +1,7 @@
 ### Angular
-[[Angular]]
-[[Angular Routing]]
-[[Angular Routing Pt2]]
+[[Angular]]  
+[[Angular Routing]]  
+[[Angular Routing Pt2]]  
 
 ### Wordpress
 [[WP Add Admin Menu]]  

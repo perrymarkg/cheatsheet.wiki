@@ -65,9 +65,9 @@ on the template file where the navigation will be, add it like so..
 
 `routerLinkActive="active"` is the css class that is to be applied when the route matches the selected link
 
-`[routerLinkActiveOptions]="{exact: true}"` attribute that tells the `routerLinkActive` to only apply the css class if the route path is an exact match 
+`[routerLinkActiveOptions]="{exact: true}"` directive that tells the `routerLinkActive` to only apply the css class if the route path is an exact match 
 
-Finally, on the html template where you want the route contents/components to appear add `<router-outlet></router-outlet>`
+Finally, on the html template where you want the route contents/components to render add `<router-outlet></router-outlet>`
 
 **html snippet**
 ```

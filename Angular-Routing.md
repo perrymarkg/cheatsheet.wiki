@@ -57,11 +57,13 @@ on the template file where the navigation will be, add it like so..
     <li role="presentation" routerLinkActive="active" 
 [routerLinkActiveOptions]="{exact: true}"><a routerLink="/">Home</a></li>
     <li role="presentation" routerLinkActive="active"><a routerLink="/servers">Servers</a></li>
-    <li role="presentation" routerLinkActive="active"><a routerLink="/users">Users</a></li>
+    <li role="presentation" routerLinkActive="active"><a [routerLink]="['/users']">Users</a></li>
 </ul>
 ```
 
 `routerLink="/servers"` this will tell where the route should go when clicked
+
+`[routerLink]="['/users']"` is another alternative which accepts an array of arguments which will be later on rendered as a route path. i.e `[routerLink]="['/path1', 'path2', 'path3']"`
 
 `routerLinkActive="active"` is the css class that is to be applied when the route matches the selected link
 

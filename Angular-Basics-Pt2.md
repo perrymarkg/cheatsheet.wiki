@@ -63,7 +63,7 @@ export class ParentComponent {
 <div class="row">
     <app-child (customEventFiredEmitter)="triggerParentAction($event)"></app-child>
 </div>
-```
+```  
 
 
 ```javascript

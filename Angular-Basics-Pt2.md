@@ -65,7 +65,7 @@ export class ParentComponent {
 </div>
 ```
 
-```javscript
+```javascript
 import { Component } from '@angular/core';
 @Component({
     selector: 'app-child',

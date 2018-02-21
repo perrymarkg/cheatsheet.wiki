@@ -84,3 +84,30 @@ export class ChildComponent {
 <!-- child.html-->
 <button (click)="triggerCustomEvent()">Trigger</button>
 ```
+
+## Template Reference
+
+```javascript
+import { Component, ViewChild } from '@angular/core';
+@Component({
+    selector: 'app-tpl-ref',
+    templateUrl: './template-ref.html'
+})
+export class Component{
+    @ViewChild('inputRefNameViewChild') viewChildRef: ElementRef;
+    constructor(){
+
+    }
+    getInputValue(el){
+        el.nativeElement.value;
+        // Get the element using viewchild
+        this.viewChildRef.nativeElement.value
+    }
+}
+```
+```html
+<!-- template-ref.html -->
+<input type="text" #inputRefName />
+<input type="text" #inputRefNameViewChild>
+<button (click)="getInputValue(inputRefName)"></input>
+```

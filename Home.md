@@ -2,6 +2,8 @@ Snippets
 
 ### Angular
 [[Angular]]  
+[[Angular Basics]]  
+[[Angular Basics Pt2]]  
 [[Angular Routing]]  
 [[Angular Routing Pt2]]
 

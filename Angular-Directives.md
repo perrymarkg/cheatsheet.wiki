@@ -99,3 +99,9 @@ then change to green on hover
 then change to orange on hover out
 -->
 ```
+
+`@HostListener('args')` takes an argument of string which should be an event that it can listen to. i.e. `click`
+```javascript
+// sample implementation on click
+@HostListener('click') clickEventFunct(event: Event){//do something here}
+```

@@ -111,3 +111,42 @@ export class Component{
 <input type="text" #inputRefNameViewChild>
 <button (click)="getInputValue(inputRefName)"></input>
 ```
+
+## Display content using ng-content
+
+```javascript
+import { Component } from '@angular/core';
+@Component({
+    selector: 'app-parent',
+    templateUrl: './parent.html'
+})
+export class Component{   
+    constructor(){
+
+    }
+}
+```
+```html
+<!-- parent.html -->
+<app-child>
+<p>I want to display this component</p>
+</app-child>
+```
+```javascript
+import { Component } from '@angular/core';
+@Component({
+    selector: 'app-child',
+    templateUrl: './child.html'
+})
+export class Component{   
+    constructor(){
+
+    }
+}
+```
+```html
+<!-- child.html -->
+<div class="row">
+    <div class="col-md-12"><ng-content></ng-content></div>
+</div>
+```

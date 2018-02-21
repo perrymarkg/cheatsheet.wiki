@@ -64,7 +64,7 @@ Other events
 ```html
 <input type="text" (input)="process($event)" />
 ```
-***component snippet*
+**component snippet**
 ```
 export class Component {
    ...

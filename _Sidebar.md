@@ -1,5 +1,7 @@
 ### Angular
 [[Angular]]  
+[[Angular Basics]]  
+[[Angular Basics Pt2]]
 [[Angular Routing]]  
 [[Angular Routing Pt2]]  
 
@@ -26,6 +28,5 @@
 [[ReactJS From Scratch]]  
 
 ### Dev Env
-[[PHP, Mysql Settings]]
-
+[[PHP, Mysql Settings]]  
 [[Linux Dev Env]]

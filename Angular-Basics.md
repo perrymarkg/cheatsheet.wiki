@@ -127,3 +127,17 @@ export class DataBindingComponent {
 <input type="text" [(ngModel)]="yourNameVariable"/>
 {{ yourNameVariable }}
 ```
+
+then on **app.module.ts** import `import { FormsModule } from '@angular/forms';` and add the `FormsModule` to the `imports[]` array in the `@ngModule` decorator.
+
+**app.module.ts***
+```javascript
+import { FormsModule } from '@angular/forms';
+@ngModule({
+    declarations: [...],
+    imports: [FormsModule], // add it here
+    providers: [],
+    bootstrap: [AppComponent]
+})
+export class AppModule{}
+```

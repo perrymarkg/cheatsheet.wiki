@@ -130,8 +130,9 @@ export class DataBindingComponent {
 
 then on **app.module.ts** import `import { FormsModule } from '@angular/forms';` and add the `FormsModule` to the `imports[]` array in the `@ngModule` decorator.
 
-**app.module.ts***
+**app.module.ts snippet**
 ```javascript
+...
 import { FormsModule } from '@angular/forms';
 @ngModule({
     declarations: [...],

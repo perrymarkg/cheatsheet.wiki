@@ -41,3 +41,41 @@ Variable Value: Some Parent Data
 Another Variable Value: Alt Parent Data
 -->
 ```
+
+## Listen to custom Events
+
+```javascript
+import {Component} from '@angular/core';
+@Component({
+    selector: 'app-parent',
+    templateUrl: './parent.html'
+})
+export class ParentComponent {
+    constructor(){}
+    triggerParentAction(data){
+        // do something
+        console.log(data)
+    }
+}
+```
+```html
+<!-- parent.html -->
+<div class="row">
+    <app-child (customEventFiredEmitter)="triggerParentAction($event)"></app-child>
+</div>
+```
+
+```javscript
+import { Component } from '@angular/core';
+@Component({
+    selector: 'app-child',
+    templateUrl: '/child.html'
+})
+export class ChildComponent {
+    @Output() customEventFiredEmitter = new EventEmitter<boolean>(); // use @Output('alias') for aliasing
+    constructor(){}
+    triggerCustomEvent(){
+        this.customEventFiredEmitter.emit(true) // or you can pass any value just change "new EventEmitter<DATATYPE>()"
+    }
+}
+```

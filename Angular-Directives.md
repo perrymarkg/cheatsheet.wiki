@@ -42,3 +42,25 @@ to use this directive on an html element
 <!-- out the result with the <p> tag having a background color of #ddd-->
 ```
 
+## Using renderer for directive
+
+```javascript
+import { Directive, ElementRef, OnInit, Renderer2 } from '@angular/core';
+
+@Directive({
+    selector: 'appBasicDirective' 
+})
+export class BasicDirective implements OnInit{
+    constructor(private el: ElementRef, private renderer: Renderer2){}
+    ngOnInit(){
+        this.renderer.setStyle(this.el.nativeElement, 'background-color', 'red')
+    }
+}
+```
+
+to use this directive on an html element
+
+```html
+<div class="test"><p appBasicDirective>Style this using direcctive using renderer 2</p></div>
+<!-- out the result with the <p> tag having a background color of red-->
+```

@@ -39,7 +39,7 @@ to use this directive on an html element
 
 ```html
 <div class="test"><p appBasicDirective>Style this using direcctive</p></div>
-<!-- out the result with the <p> tag having a background color of #ddd-->
+<!-- output the result with the <p> tag having a background color of #ddd-->
 ```
 
 ## Using renderer for directive
@@ -62,5 +62,40 @@ to use this directive on an html element
 
 ```html
 <div class="test"><p appBasicDirective>Style this using direcctive using renderer 2</p></div>
-<!-- out the result with the <p> tag having a background color of red-->
+<!-- output the result with the <p> tag having a background color of red-->
+```
+
+## Using HostListener on a directive
+
+use `HostListener` to listen to events on a directive
+
+```javascript
+import { Directive, ElementRef, OnInit, Renderer2, HostListener } from '@angular/core';
+
+@Directive({
+    selector: 'appHLDemoDirective' 
+})
+export class HostListenerDemoDirective implements OnInit{
+    constructor(private el: ElementRef, private renderer: Renderer2){}
+    ngOnInit(){
+        this.renderer.setStyle(this.el.nativeElement, 'background-color', 'red')
+    }
+    @HostListener('mouseenter') mouseEnterFunc(eventData: Event) {
+        this.renderer.setStyle(this.el.nativeElement, 'background-color', 'green')
+    }
+    @HostListener('mouseleave') mouseLeaveFunc(eventData: Event){
+        this.renderer.setStyle(this.el.nativeElement, 'background-color', 'orange')
+    }
+}
+```
+
+to use this directive on an html element
+
+```html
+<div class="test"><p appHLDemoDirective>Style this using hostlistener 2</p></div>
+<!-- 
+output the result with the <p> tag having an initial background color of red
+then change to green on hover
+then change to orange on hover out
+-->
 ```

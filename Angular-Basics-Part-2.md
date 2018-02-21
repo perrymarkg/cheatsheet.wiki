@@ -36,4 +36,8 @@ export class ChildComponent {
 <!-- child.html -->
 Variable Value: {{ variable }}
 AnotherVariable Value: {{ anotherVariable }}
+<-- Output 
+Variable Value: Some Parent Data
+Another Variable Value: Alt Parent Data
+-->
 ```

@@ -65,6 +65,7 @@ export class ParentComponent {
 </div>
 ```
 
+
 ```javascript
 import { Component } from '@angular/core';
 @Component({
@@ -78,4 +79,8 @@ export class ChildComponent {
         this.customEventFiredEmitter.emit(true) // or you can pass any value just change "new EventEmitter<DATATYPE>()"
     }
 }
+```
+```html
+<!-- child.html-->
+<button (click)="triggerCustomEvent()">Trigger</button>
 ```

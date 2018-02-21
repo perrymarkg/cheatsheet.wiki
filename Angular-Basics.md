@@ -13,6 +13,51 @@ export class StandardComponent {
 }
 ```
 
+## Event Binding
+
+bind or listen to an event fired
+
+```javascript
+import { Component } from '@angular/core';
+
+@Component ({
+    selector:'event-binding',
+    templateUrl:'./event-binding.html'
+})
+export class PropetyBindingComponent {
+    constructor(){}
+    onButtonClick(){
+        // perform operations
+    }
+}
+```
+```html
+<button (click)="onButtonClick()">Perform Button Click</button>
+```
+
+`(click)="onButtonClick()"` is similar to `onClick="onButtonClick()"` for javascript.
+
+Other events
+```
+(blur)
+(change)
+(click)
+(copy)
+(cut)
+(dblclick)
+(focus)
+(keydown)
+(keypress)
+(keyup)
+(mousedown)
+(mouseenter)
+(mouseleave)
+(mousemove)
+(nmouseover)
+(mouseup)
+(paste)
+```
+
 ## Property Binding
 
 Binding to an html property

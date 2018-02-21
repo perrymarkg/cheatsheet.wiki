@@ -2,6 +2,7 @@
 [[Angular]]  
 [[Angular Basics]]  
 [[Angular Basics Pt2]]  
+[[Angular Lifecycle]]  
 [[Angular Routing]]  
 [[Angular Routing Pt2]]  
 

@@ -58,6 +58,25 @@ Other events
 (paste)
 ```
 
+## Event Binding Getting/Passing Data
+
+
+```html
+<input type="text" (input)="process($event)" />
+```
+***component snippet*
+```
+export class Component {
+   ...
+   process(event: Event){
+       // process action
+       console.log(event)
+       // Get value
+       event.target.value
+   }
+}
+```
+
 ## Property Binding
 
 Binding to an html property
@@ -88,4 +107,23 @@ export class PropetyBindingComponent {
 <input type="text" [disabled]="disableText" />
 <button (click)="toggleImage()">Toggle Image</button>
 <button (click)="toggleDisableText()">Disable Text</button>
+```
+
+## Two way data binding
+
+```javascript
+import { Component } from '@angular/core';
+@Component({
+   selector: 'app-data-binding',
+   templateUrl: './data-binding.html'
+})
+export class DataBindingComponent {
+    yourNameVariable: string;
+    constructor(){}
+}
+```
+```html
+<!-- data-binding.html -->
+<input type="text" [(ngModel)]="yourNameVariable"/>
+{{ yourNameVariable }}
 ```

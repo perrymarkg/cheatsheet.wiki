@@ -47,3 +47,8 @@ server.listen(port, () => console.log('Server running'))
 
 ```
 
+next run mongod
+
+```
+mongod
+```

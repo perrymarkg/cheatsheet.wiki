@@ -47,7 +47,13 @@ server.listen(port, () => console.log('Server running'))
 
 ```
 
-next run mongod
+next install mongodb to be used for the project.
+
+```
+npm install mongodb --save
+```
+
+run to global mongodb server
 
 ```
 mongod

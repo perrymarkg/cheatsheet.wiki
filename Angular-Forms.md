@@ -24,9 +24,13 @@ export class NewBlogComponent implements OnInit {
   onSubmit( form: NgForm ){
     console.log(form);
     if( form.valid ){
-      // submit the form
-      // reset values sample
-      form.reset();
+      // Override values on the form
+      form.setValue({
+        title: 'New Title',
+        content: 'new content'
+      })
+      form.controls['content'].setValue('testing')
+      form.reset()
     }
     else {
       // do something
@@ -35,6 +39,25 @@ export class NewBlogComponent implements OnInit {
 
 }
 ```
+
+```javascript
+    form.setValue({
+        title: 'New Title',
+        content: 'new content'
+    })
+```
+
+This will allow to set new values to the form. All form inputs must be passed as a key value pair.
+
+```javascript
+form.controls['content'].setValue('testing')
+```
+Set the value of form inputs individually.
+
+```javascript
+form.reset()
+```
+clear all input values
 
 For the html template 
 

@@ -1,0 +1,77 @@
+To use angular forms import `import { FormsModule } from '@angular/forms';` in the `app.module.ts` and add it to the `imports[]` array.
+
+## Template Driven Form
+
+For the html template 
+
+```html
+<form action="" class="row" (ngSubmit)="onSubmit(formRef)" #formRef="ngForm">
+  <div class="col-md-6 col-sm-12">
+      <div class="form-group ">
+        <label for="">Title</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          [(ngModel)]="title" 
+          name="title"
+          required
+          #titleRef="ngModel" />
+          <div [hidden]="titleRef.valid || titleRef.pristine">
+            Title Is Required
+          </div>
+      </div>
+  </div>
+  <div class="col-md-12">
+    <div class="form-group">
+      <label for="content">Content</label>
+      <textarea 
+        cols="30" 
+        rows="10" 
+        class="form-control" 
+        [(ngModel)]="content" 
+        name="content"
+        #contentRef="ngModel"
+      ></textarea>
+    </div>
+  </div>
+  <div class="col-md-12 text-right">
+    <button class="btn btn-primary">Save</button>
+  </div>
+</form>
+```
+
+##### Form attributes
+
+```
+<form action="" class="row" (ngSubmit)="onSubmit(formRef)" #formRef="ngForm">
+```
+
+`(ngSubmit)="onSubmit(formRef)"` - bind the form submit event to the function that will handle the submit event. Pass the template reference `formRef` to the argument to access the form attributes from the function
+
+**`#formRef="ngForm"`** - add a template reference and assign it to the **`ngForm`** directive. 
+
+**`NgForm`** - directive supplements the form element with additional features. It holds the controls you created for the elements with an ngModel directive and name attribute, and monitors their properties, including their validity. It also has its own valid property which is true only if every contained control is valid.
+
+##### Input Attributes
+
+```html
+        <label for="">Title</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          [(ngModel)]="title" 
+          name="title"
+          required
+          #titleRef="ngModel" />
+          <div [hidden]="titleRef.valid || titleRef.pristine">
+            Title Is Required
+          </div>
+```
+
+**`[(ngModel)]="title"`** - assign two-way data-binding to the title variable
+
+**`name="title"`** - this is a required attribute when using two-way data-binding.
+
+**`#titleRef="ngModel"`** - create a template reference and assign it to `ngModel`, this allows angular to add additional properties to this input which can then be accessed later on. 
+
+**`<div [hidden]="titleRef.valid || titleRef.pristine">`** - access the input via template reference and access the new properties added by `ngModel` and bind it to the `[hidden]` attribute.

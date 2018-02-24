@@ -1,6 +1,6 @@
-To use angular forms import `import { FormsModule } from '@angular/forms';` in the `app.module.ts` and add it to the `imports[]` array.
-
 ## Template Driven Form
+
+To use angular forms import `import { FormsModule } from '@angular/forms';` in the `app.module.ts` and add it to the `imports[]` array.
 
 For the html template 
 

@@ -46,7 +46,7 @@ For the html template
 <form action="" class="row" (ngSubmit)="onSubmit(formRef)" #formRef="ngForm">
 ```
 
-`(ngSubmit)="onSubmit(formRef)"` - bind the form submit event to the function that will handle the submit event. Pass the template reference `formRef` to the argument to access the form attributes from the function
+**`(ngSubmit)="onSubmit(formRef)"`** - bind the form submit event to a function that will handle the submit action. Pass the template reference `formRef` as an argument to access the form attributes from the function.
 
 **`#formRef="ngForm"`** - add a template reference and assign it to the **`ngForm`** directive. 
 

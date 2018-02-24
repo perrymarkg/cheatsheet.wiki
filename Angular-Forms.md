@@ -2,9 +2,44 @@
 
 To use angular forms import `import { FormsModule } from '@angular/forms';` in the `app.module.ts` and add it to the `imports[]` array.
 
+```javascript
+import { Component, OnInit } from '@angular/core';
+import { NgForm } from '@angular/forms';
+
+@Component({
+  selector: 'app-new-blog',
+  templateUrl: './new-blog.component.html',
+  styleUrls: ['./new-blog.component.css']
+})
+export class NewBlogComponent implements OnInit {
+
+  title: string;
+  content: string;
+
+  constructor() { }
+
+  ngOnInit() {
+  }
+
+  onSubmit( form: NgForm ){
+    console.log(form);
+    if( form.valid ){
+      // submit the form
+      // reset values sample
+      form.reset();
+    }
+    else {
+      // do something
+    }
+  }
+
+}
+```
+
 For the html template 
 
 ```html
+<!-- new-blog.component.html -->
 <form action="" class="row" (ngSubmit)="onSubmit(formRef)" #formRef="ngForm">
   <div class="col-md-6 col-sm-12">
       <div class="form-group ">

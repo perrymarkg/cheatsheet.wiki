@@ -161,15 +161,20 @@ export class SettingsComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
+    // Setup the form
     this.settingsForm = new FormGroup({
+      // Formgroup nesting
       generalSettings: new FormGroup({
+        // FormControl(), first argument will be the value, second will be the validators for the FormControl
         blogName: new FormControl('', Validators.required ),
         blogTitle: new FormControl(),
         blogLogo: new FormControl()
       }),
+      // Non-nested inputs
       showBlogName: new FormControl(),
       useSidebar: new FormControl()      
     })
+    // Set the values for all the form input
     this.settingsForm.setValue({
       generalSettings: {
         blogName: 'My Blog',
@@ -179,6 +184,7 @@ export class SettingsComponent implements OnInit {
       showBlogName: false,
       useSidebar: true
     })
+    // Set the value for a single input
     this.settingsForm.patchValue({
       generalSettings: {
         blogTitle: 'My Angular Blogs' 
@@ -186,6 +192,7 @@ export class SettingsComponent implements OnInit {
     })
   }
   onSubmit(){
+    // Retrieve all the values.
     this.settingsForm.value.generalSettings.blogName
     this.settingsForm.value.generalSettings.blogTitle
     this.settingsForm.value.generalSettings.blogLogo

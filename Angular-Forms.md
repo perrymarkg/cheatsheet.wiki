@@ -35,7 +35,7 @@ For the html template
     </div>
   </div>
   <div class="col-md-12 text-right">
-    <button class="btn btn-primary">Save</button>
+    <button class="btn btn-primary" [disabled]="!formRef.valid">Save</button>
   </div>
 </form>
 ```
@@ -75,3 +75,11 @@ For the html template
 **`#titleRef="ngModel"`** - create a template reference and assign it to `ngModel`, this allows angular to add additional properties to this input which can then be accessed later on. 
 
 **`<div [hidden]="titleRef.valid || titleRef.pristine">`** - access the input via template reference and access the new properties added by `ngModel` and bind it to the `[hidden]` attribute.
+
+##### Button Disabled
+
+```html
+<button class="btn btn-primary" [disabled]="!formRef.valid">Save</button>
+```
+bind the `formRef.valid` property to the disabled attribute to allow sending the form only when all form validations are met.
+

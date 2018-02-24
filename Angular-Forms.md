@@ -141,3 +141,100 @@ For the html template
 ```
 bind the `formRef.valid` property to the disabled attribute to allow sending the form only when all form validations are met.
 
+
+## Reactive forms
+
+Start by importing `import { ReactiveFormsModule } from '@angular/forms';` and adding `ReactiveFormsModule` in the `imports[]` array of `app.module.ts`
+
+```javascript
+import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+
+@Component({
+  selector: 'app-settings',
+  templateUrl: './settings.component.html',
+  styleUrls: ['./settings.component.css']
+})
+export class SettingsComponent implements OnInit {
+  
+  settingsForm: FormGroup;
+  constructor() { }
+
+  ngOnInit() {
+    this.settingsForm = new FormGroup({
+      generalSettings: new FormGroup({
+        blogName: new FormControl('', Validators.required ),
+        blogTitle: new FormControl(),
+        blogLogo: new FormControl()
+      }),
+      showBlogName: new FormControl(),
+      useSidebar: new FormControl()      
+    })
+    this.settingsForm.setValue({
+      generalSettings: {
+        blogName: 'My Blog',
+        blogTitle: 'Angular Blog',
+        blogLogo: 'https://angular.io/assets/images/logos/angular/logo-nav@2x.png'
+      },
+      showBlogName: false,
+      useSidebar: true
+    })
+    this.settingsForm.patchValue({
+      generalSettings: {
+        blogTitle: 'My Angular Blogs' 
+      }
+    })
+  }
+  onSubmit(){
+    this.settingsForm.value.generalSettings.blogName
+    this.settingsForm.value.generalSettings.blogTitle
+    this.settingsForm.value.generalSettings.blogLogo
+    this.settingsForm.value.useSidebar
+  }
+
+}
+```
+
+```html
+<!-- settings.component.html -->
+<div class="row">
+  <div class="col-md-12">
+    <form class="form" [formGroup]="settingsForm" (ngSubmit)="onSubmit()">
+      <div class="group-wrapper" formGroupName="generalSettings">
+        <h4>General</h4>
+        <div class="form-group">
+          <label>Blog Name</label>
+          <input type="text" class="form-control" formControlName="blogName" />
+          <div class="error" 
+            [hidden]="settingsForm.get('generalSettings.blogName').value || settingsForm.pristine">
+            Blog Name Required
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Blog Title</label>
+          <input type="text" class="form-control" formControlName="blogTitle" />
+        </div>
+        <div class="form-group">
+          <label>Logo Image (URL)</label>
+          <input type="text" class="form-control" formControlName="blogLogo" />
+        </div>
+      </div>
+      <h4>Front End</h4>
+      <div class="form-group">
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" id="showBlog" formControlName="showBlogName">
+            <label class="custom-control-label" for="showBlog">Show blog name on header</label>
+          </div>
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" id="useSidebar" formControlName="useSidebar">
+            <label class="custom-control-label" for="useSidebar">Use Sidebar</label>
+          </div>
+      </div>
+      <button class="btn btn-primary" [disabled]="settingsForm.invalid">Save</button>
+    </form>
+  </div>
+</div>
+```
+
+
+

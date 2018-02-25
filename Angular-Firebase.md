@@ -69,7 +69,7 @@ export class LoginService {
         this.auth.subscribe( r => {
             if(r){
                 this.user = r;
-                this.router.navigate(['/dashboard']);
+                // this.router.navigate(['/dashboard']); // enable to redirect
             }            
         })
     }
@@ -185,4 +185,47 @@ export class LoginComponent implements OnInit {
 </div>
 ```
 
+## Guard the route using the created login.service
+
+create `services/authguard.service.ts`
+
+```javascript
+import {
+    CanActivate,
+    ActivatedRouteSnapshot,
+    RouterStateSnapshot,
+    Router
+  } from '@angular/router';
+import { Observable } from 'rxjs/Observable';
+import { Injectable } from '@angular/core';
+import { LoginService } from './login.service';
+  
+@Injectable()
+export class AuthGuard implements CanActivate {
+    
+    private loggedIn = new Observable();
+    constructor(private loginService: LoginService, private router: Router) {}
+
+    canActivate(
+        route: ActivatedRouteSnapshot,
+        state: RouterStateSnapshot
+    ): Observable<boolean> | Promise<boolean> | boolean {
+        return new Observable( observer => {
+            this.loginService.auth.subscribe( (result) => {
+                if( result ){
+                    observer.next(true);
+                    observer.complete();                      
+                }
+                else {
+                    observer.next(false);
+                    observer.complete();
+                    this.router.navigate(['/login']);
+                }
+            })
+            
+        })
+    }
+    
+}
+```
 

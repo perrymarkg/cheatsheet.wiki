@@ -53,6 +53,7 @@ imports: [
 ```javascript
 import { Injectable } from '@angular/core';
 import { AngularFireAuth } from 'angularfire2/auth';
+import { Router } from '@angular/router';
 import * as firebase from 'firebase/app';
 
 import { Observable } from 'rxjs/Observable';
@@ -63,11 +64,12 @@ export class LoginService {
     auth: Observable<firebase.User>;
     user:boolean | firebase.User;
 
-    constructor(private firebaseAuth: AngularFireAuth){
+    constructor(private firebaseAuth: AngularFireAuth, private router: Router){
         this.auth = this.firebaseAuth.authState;
         this.auth.subscribe( r => {
             if(r){
                 this.user = r;
+                this.router.navigate(['/dashboard']);
             }            
         })
     }

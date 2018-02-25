@@ -86,7 +86,11 @@ const appRoutes = [
 ]
 ```
 
-**Important: Do not forget to import the AuthGuard file**
+**
+```
+Important: Do not forget to import the AuthGuard file and add 'AuthGuard' in the imports[] array 
+```
+**
 
 ## Guarding Child Routes
 

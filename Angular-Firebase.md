@@ -229,3 +229,28 @@ export class AuthGuard implements CanActivate {
 }
 ```
 
+Finally piece it all together in the `app.module.ts` 
+
+**Snippet**
+```javascript
+...
+import { AuthGuard } from './services/authguard.service';
+...
+
+const appRoutes: Routes = [
+  { path: '', component: FrontendComponent },
+  { path: 'dashboard', canActivate: [AuthGuard], component: DashboardComponent, children: [
+    { path: '', component:HomeComponent },
+    { path: 'blog', component:BlogComponent },
+    { path: 'blog/new', component: NewBlogComponent },
+    { path: 'settings', component: SettingsComponent }
+  ]},
+  { path: 'login', component: LoginComponent }
+]
+...
+@NgModule({
+    ...
+    providers: [LoginService, AuthGuard]
+})
+...
+```

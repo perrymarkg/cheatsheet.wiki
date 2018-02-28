@@ -4,11 +4,13 @@ Snippets
 [[Angular]]  
 [[Angular Basics]]  
 [[Angular Basics Pt2]]  
+[[Angular Forms]]  
 [[Angular Firebase]]  
 [[Angular Firebase Pt2]]  
+[[Angular Directives]]  
 [[Angular Lifecycle]]  
 [[Angular Routing]]  
-[[Angular Routing Pt2]]
+[[Angular Routing Pt2]]  
 
 ### Wordpress
 [[WP Add Admin Menu]]  

@@ -307,7 +307,7 @@ result.forEach( item => {
 Object.assign(this.page, this.pageObj);
 ...
 ```
-Retrieving a single item from firestore returns each key:value pairs individually with additional metadata so iterate over each of and create a temporary page object by assigning it  `this.pageObj`.
+Retrieving a single item from firestore returns each key:value pairs individually with additional metadata so iterate over each item and create a temporary page object `this.pageObj` with similar key:value pair structure to the `PageModel` by assigning each items to the `this.pageObj` like so ` this.pageObj[item.key] = item.payload.val();`.
 
 Assign the temporary page object `this.pageObject` to the page model `this.page` using `Object.assign(this.page, this.pageObj)`
 

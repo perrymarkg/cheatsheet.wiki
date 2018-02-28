@@ -311,5 +311,59 @@ Retrieving a single item from firestore returns each key:value pairs individuall
 
 Assign the temporary page object `this.pageObject` to the page model `this.page` using `Object.assign(this.page, this.pageObj)`
 
+***
 
+Create `app/dashboard/blog/blog-new/blog-new.component.html`
 
+```html
+<div *ngIf="options.show">
+  <div class="row">
+    <div class="col-md-12">
+      <dashboard-title title="{{ options.pageTitle }}"></dashboard-title>
+    </div>
+  </div>
+  <form action="" class="row" (ngSubmit)="onSubmit(formRef)" #formRef="ngForm">
+    <div class="col-md-6 col-sm-12">
+        <div class="form-group ">
+          <label for="">Title</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            [(ngModel)]="page.title" 
+            name="title"
+            required
+            #titleRef="ngModel" />
+            <div [hidden]="titleRef.valid || titleRef.pristine">
+              Title Is Required
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+      <div class="form-group">
+        <label for="content">Content</label>
+        <textarea 
+          cols="30" 
+          rows="10" 
+          class="form-control" 
+          [(ngModel)]="page.content" 
+          name="content"
+          #contentRef="ngModel"
+        ></textarea>
+      </div>
+    </div>
+    <div class="col-md-12 text-right">
+      <button 
+        class="btn btn-primary" 
+        [disabled]="!formRef.valid || options.submitDisabled">
+        {{options.btnTitle}}
+      </button>
+      <button 
+        class="btn btn-secondary" 
+        [hidden]="!options.editMode" 
+        (click)="deletePage($event)">
+        Delete
+      </button>
+    </div>
+  </form>
+</div>
+```

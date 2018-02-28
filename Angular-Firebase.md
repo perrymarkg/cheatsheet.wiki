@@ -32,7 +32,7 @@ Import the following
 
 ```javascript
 import { AngularFireModule } from 'angularfire2';
-import { AngularFirestoreModule } from 'angularfire2/firestore';
+import { AngularFireDatabaseModule} from 'angularfire2/firestore';
 import { AngularFireAuthModule } from 'angularfire2/auth';
 import { env } from './env/env';
 ```
@@ -43,7 +43,7 @@ then add this to the `imports[]` array
 imports: [
     AngularFireModule.initializeApp(env.firebase),
     AngularFireAuthModule,
-    AngularFirestoreModule
+    AngularFireDatabaseModule
 ]
 ```
 

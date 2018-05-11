@@ -33,7 +33,7 @@ Snippets
 [[CLI]]  
 [[Pagination Snippet]]  
 [[ReactJS From Scratch]]  
-[[Laravel Mix]]
+[[Laravel Mix]]  
 [[Socket IO Basic Setup]]
 
 ### Dev Env

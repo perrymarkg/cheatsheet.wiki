@@ -33,10 +33,9 @@ Snippets
 [[CLI]]  
 [[Pagination Snippet]]  
 [[ReactJS From Scratch]]  
+[[Laravel Mix]]
 
 ### Dev Env
 [[PHP, Mysql Settings]]  
 [[Linux Dev Env]]  
 
-### Laravel-Mix
-[[Laravel Mix]]

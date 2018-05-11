@@ -32,6 +32,7 @@
 [[Pagination Snippet]]  
 [[ReactJS From Scratch]]  
 [[Laravel Mix]]  
+[[Socket IO Basic Setup]]  
 
 ### Dev Env
 [[PHP, Mysql Settings]]  

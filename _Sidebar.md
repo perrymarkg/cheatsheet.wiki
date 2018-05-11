@@ -31,6 +31,7 @@
 [[CLI]]  
 [[Pagination Snippet]]  
 [[ReactJS From Scratch]]  
+[[Laravel Mix]]  
 
 ### Dev Env
 [[PHP, Mysql Settings]]  

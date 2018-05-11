@@ -36,4 +36,7 @@ Snippets
 
 ### Dev Env
 [[PHP, Mysql Settings]]  
-[[Linux Dev Env]]
+[[Linux Dev Env]]  
+
+### Laravel-Mix
+[[Laravel Mix]]

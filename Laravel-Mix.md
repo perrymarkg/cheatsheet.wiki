@@ -64,7 +64,7 @@ Include this file by simply using `require('./bootstrap.js');`
         })
 ```
 
-#### CI + AXIOS AJAX File Upload
+### CI + AXIOS AJAX File Upload
 
 Template
 ```html+php

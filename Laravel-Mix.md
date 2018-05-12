@@ -66,6 +66,7 @@ Include this file by simply using `require('./bootstrap.js');`
 
 #### CI + AXIOS AJAX File Upload
 
+Template
 ```html+php
 <?php echo form_open_multipart('', array('id' => 'settings_form')); ?>
 ...
@@ -74,6 +75,7 @@ Include this file by simply using `require('./bootstrap.js');`
 <?php echo form_close(); ?>
 ```
 
+Javascript
 ```javascript
 const data = new FormData();
 data.append('color', color);
@@ -91,26 +93,20 @@ axios.post(
 })
 ```
 
+PHP
 ```php
 $config['upload_path']          = './uploads/';
-        $config['allowed_types']        = 'gif|jpg|png|txt';
-        $config['max_size']             = 2048;
-        $config['max_width']            = 1024;
-        $config['max_height']           = 768;
+$config['allowed_types']        = 'gif|jpg|png|txt';
+$config['max_size']             = 2048;
+$config['max_width']            = 1024;
+$config['max_height']           = 768;
 
-        $this->load->library('upload', $config);
+$this->load->library('upload', $config);
         
-        if ( ! $this->upload->do_upload('file'))
-        {
-                $error = array('error' => $this->upload->display_errors());
-
-               var_dump($error);
-        }
-        else
-        {
-                $data = array('upload_data' => $this->upload->data());
-
-                $this->load->view('upload_success', $data);
-        }
-
+if ( ! $this->upload->do_upload('file')) {
+    $error = array('error' => $this->upload->display_errors());
+}
+else {
+    $data = array('upload_data' => $this->upload->data());
+}
 ```

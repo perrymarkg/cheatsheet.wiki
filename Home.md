@@ -34,7 +34,7 @@ Snippets
 [[Pagination Snippet]]  
 [[ReactJS From Scratch]]  
 [[Laravel Mix]]  
-[[Socket IO Basic Setup]]
+[[Socket IO Basic Setup]]  
 [[CI Override Security Class for AXIOS]]  
 
 ### Dev Env

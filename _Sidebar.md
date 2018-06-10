@@ -3,6 +3,7 @@
 [[Angular Basics]]  
 [[Angular Basics Pt2]]  
 [[Angular Forms]]  
+[[Angular Forms 2]]  
 [[Angular Firebase]]  
 [[Angular Firebase Pt2]]  
 [[Angular Directives]]  
